@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="ko">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>John SmithEX Prototype</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <div class="scanline"></div>
+    <header class="top-nav glass">
+      <h1>John SmithEX</h1>
+      <nav>
+        <button class="tab-btn active" data-tab="bet">Bet</button>
+        <button class="tab-btn" data-tab="leaderboard">Leaderboard</button>
+        <button class="tab-btn" data-tab="profile">Profile</button>
+      </nav>
+    </header>
+
+    <main>
+      <section id="bet" class="tab-content active">
+        <div class="grid two-col">
+          <article class="panel glass">
+            <h2>1) Asset</h2>
+            <div class="asset-grid" id="assetGrid"></div>
+
+            <h2>2) Period</h2>
+            <div class="segmented" id="periodSegment">
+              <button data-period="7" class="active">7D</button>
+              <button data-period="30">30D</button>
+              <button data-period="90">90D</button>
+            </div>
+
+            <h2>3) Bet Amount</h2>
+            <div class="bet-inputs">
+              <input id="betRange" type="range" min="10" max="500" step="10" value="100" />
+              <input id="betAmount" type="number" min="10" max="500" step="10" value="100" />
+              <small>Min 10 / Max 500 / Daily Cap 3000 / Cooldown 3s</small>
+            </div>
+
+            <h2>4) Execute</h2>
+            <div class="execute-row">
+              <input id="clientSeed" placeholder="clientSeed (optional)" />
+              <button id="executeBtn" class="cta">딸깍 Execute</button>
+            </div>
+            <p id="betHint" class="hint"></p>
+          </article>
+
+          <article class="panel glass result-panel">
+            <h2>Result</h2>
+            <div id="animState" class="anim-state">Ready</div>
+            <div id="resultCard" class="result-card hidden">
+              <p><strong>Round:</strong> <span id="roundId"></span></p>
+              <p><strong>Window:</strong> <span id="window"></span></p>
+              <p><strong>Return:</strong> <span id="returnR"></span></p>
+              <p><strong>Settlement:</strong> <span id="delta"></span></p>
+              <p><strong>Status:</strong> <span id="status"></span></p>
+              <p><strong>Fairness Log:</strong> <span id="fairness"></span></p>
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <section id="leaderboard" class="tab-content">
+        <article class="panel glass">
+          <h2>Leaderboard</h2>
+          <div class="segmented" id="leaderFilter">
+            <button data-filter="24h" class="active">24h</button>
+            <button data-filter="7d">7d</button>
+            <button data-filter="all">All-time</button>
+          </div>
+          <table>
+            <thead>
+              <tr><th>#</th><th>Handle</th><th>PNL</th><th>Win Rate</th><th>Plays</th></tr>
+            </thead>
+            <tbody id="leaderTable"></tbody>
+          </table>
+        </article>
+      </section>
+
+      <section id="profile" class="tab-content">
+        <div class="grid two-col">
+          <article class="panel glass">
+            <h2>Profile</h2>
+            <p><strong>Handle:</strong> NeonWhale</p>
+            <p><strong>Balance:</strong> <span id="balance"></span> pts</p>
+            <p><strong>Plays:</strong> <span id="plays"></span></p>
+            <p><strong>Win Rate:</strong> <span id="winRate"></span></p>
+            <p><strong>Avg Return:</strong> <span id="avgR"></span></p>
+            <p><strong>Best / Worst:</strong> <span id="bestWorst"></span></p>
+          </article>
+
+          <article class="panel glass">
+            <h2>Recent Plays</h2>
+            <ul id="historyList" class="history-list"></ul>
+          </article>
+        </div>
+      </section>
+    </main>
+
+    <script src="app.js"></script>
+  </body>
+</html>
